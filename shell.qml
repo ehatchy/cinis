@@ -18,11 +18,33 @@ ShellRoot {
             left: true
             top: true
             right: true
-        }        
+        }
 
         Text {
             anchors.centerIn: parent
             text: niri.focusedWindow?.title ?? ""
+        }
+
+        Row {
+            Row {
+                Repeater {
+                    model: niri.workspaces
+
+                    Rectangle {
+                        width: 30
+                        height: 20
+
+                        Text {
+                            text: model.name || model.index
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: niri.focusWorkspaceById(model.id)
+                        }
+                    }
+                }
+            }
         }
     }
 }
