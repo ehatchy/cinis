@@ -19,6 +19,7 @@ ShellRoot {
             top: true
             right: true
         }
+        implicitHeight: 30
 
         Text {
             anchors.centerIn: parent
@@ -26,6 +27,10 @@ ShellRoot {
         }
 
         Row {
+            anchors {
+                left: parent.left
+                verticalCenter: parent.verticalCenter
+            }
             Row {
                 Repeater {
                     model: niri.workspaces
@@ -35,6 +40,7 @@ ShellRoot {
                         height: 20
 
                         Text {
+                            anchors.centerIn: parent
                             text: model.name || model.index
                         }
 
@@ -53,6 +59,7 @@ ShellRoot {
         }
 
        Text {
+            anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.right
             text: Qt.formatDateTime(clock.date, "hh:mm - yyyy-MM-dd")
         }
