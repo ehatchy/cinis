@@ -46,5 +46,15 @@ ShellRoot {
                 }
             }
         }
+
+        SystemClock {
+            id: clock
+            precision: SystemClock.Minutes
+        }
+
+       Text {
+            anchors.right: parent.right
+            text: Qt.formatDateTime(clock.date, "hh:mm - yyyy-MM-dd")
+        }
     }
 }
