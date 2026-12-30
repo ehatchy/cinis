@@ -21,4 +21,11 @@ PanelWindow {
     FocusedWindow {
         anchors.centerIn: parent
     }
+
+    Workspaces {
+        anchors {
+            verticalCenter: parent.verticalCenter
+            left: parent.left
+        }
+    }
 }

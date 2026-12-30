@@ -9,4 +9,5 @@ Singleton {
     readonly property color foreground: PywalService.foreground
 
     readonly property real barHeight: 48
+    readonly property real workspaceButtonWidth: 28
 }
